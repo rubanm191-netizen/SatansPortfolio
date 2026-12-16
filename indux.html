@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruban M | Strategic Information Analyst</title>
+<meta name="description" content="Portfolio of Ruban M: data management, MIS reporting, digital advertising and quality control. Tirupattur, Tamil Nadu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#060c09;
+  --moss:#0c1812;
+  --plate:#122419;
+  --cloak:#1c5b3b;
+  --glow:#46ff93;
+  --brass:#c2a24f;
+  --steel:#9aa5a0;
+  --bone:#e8ece6;
+  --display:'Big Shoulders Display','Impact','Arial Narrow',sans-serif;
+  --body:'Barlow','Segoe UI',system-ui,sans-serif;
+  --mx:70%; --my:20%;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  background:var(--void);
+  color:var(--bone);
+  font-family:var(--body);
+  font-size:1.0625rem;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+body::before{ /* cursor-following cloak glow */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(520px circle at var(--mx) var(--my), rgba(70,255,147,.10), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px);
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto;position:relative;z-index:1}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(6,12,9,.86);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(194,162,79,.28);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--display);font-weight:900;font-size:1.5rem;letter-spacing:.06em;text-decoration:none;color:var(--bone)}
+.brand i{display:inline-block;width:10px;height:10px;background:var(--glow);margin-right:.6rem;transform:rotate(45deg);box-shadow:0 0 12px var(--glow)}
+nav ul{display:flex;gap:1.6rem;list-style:none}
+nav ul a{font-weight:500;text-decoration:none;color:var(--steel);transition:color .2s}
+nav ul a:hover{color:var(--glow)}
+@media(max-width:700px){nav ul{gap:1rem;font-size:.9rem}.brand span{display:none}}
+
+/* HERO */
+.hero{position:relative;padding:4.5rem 0 5rem;min-height:calc(100vh - 60px);display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+.hero h1{
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(4.6rem,13vw,10.5rem);line-height:.86;letter-spacing:.01em;
+  text-transform:uppercase;
+  text-shadow:0 0 48px rgba(70,255,147,.25);
+}
+.hero .line{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(1.5rem,3.2vw,2.35rem);line-height:1.1;
+  text-transform:uppercase;color:var(--brass);margin:1.6rem 0 1.2rem;
+}
+.hero p.lead{max-width:34rem;color:#c5cdc7;font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+.btn{
+  display:inline-block;padding:.85rem 1.7rem;font-family:var(--display);font-weight:800;
+  font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+  transition:transform .2s, box-shadow .2s, background .2s;
+}
+.btn.primary{background:var(--glow);color:#03140a}
+.btn.primary:hover{box-shadow:0 0 28px rgba(70,255,147,.55);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--brass)}
+.btn.ghost:hover{background:rgba(194,162,79,.14);transform:translateY(-2px)}
+
+/* MASK */
+.mask-box{position:relative;display:flex;justify-content:center;cursor:crosshair}
+.mask-box svg{width:min(100%,440px);height:auto;filter:drop-shadow(0 0 60px rgba(28,91,59,.55))}
+.eye{opacity:0;animation:ignite 1.6s .5s forwards}
+.mask-box.flare .eye{animation:none;opacity:1;filter:url(#bloom) brightness(1.8)}
+@keyframes ignite{
+  0%{opacity:0}18%{opacity:.9}24%{opacity:.1}38%{opacity:1}44%{opacity:.3}100%{opacity:1}
+}
+.hint{position:absolute;bottom:-.4rem;left:0;right:0;text-align:center;color:var(--steel);font-size:.85rem}
+@media(max-width:860px){
+  .hero{padding-top:2.5rem}
+  .hero .wrap{grid-template-columns:1fr}
+  .mask-box{order:-1}
+  .mask-box svg{width:min(70%,300px)}
+  .hint{display:none}
+}
+
+/* SECTIONS */
+section.block{padding:6rem 0;position:relative}
+section.block + section.block{border-top:1px solid rgba(194,162,79,.18)}
+h2{
+  font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;margin-bottom:2.4rem;max-width:16ch;
+}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:3.5rem;align-items:start}
+.about p{max-width:38rem;color:#c5cdc7;margin-bottom:1.1rem}
+.facts{display:grid;gap:1rem}
+.fact{
+  background:linear-gradient(135deg,var(--plate),var(--moss));
+  border-left:3px solid var(--brass);
+  padding:1.1rem 1.4rem;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+}
+.fact b{display:block;font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--bone);line-height:1.1}
+.fact span{color:var(--steel);font-size:.98rem}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:2rem}}
+
+/* MISSIONS (timeline) */
+.timeline{position:relative;display:grid;gap:2rem;padding-left:2.2rem}
+.timeline::before{
+  content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--glow),var(--cloak) 45%,rgba(28,91,59,.15));
+}
+.mission{position:relative;display:grid;grid-template-columns:190px 1fr;gap:1.8rem;
+  background:linear-gradient(120deg,var(--plate),var(--moss));
+  padding:1.6rem 1.8rem;
+  border:1px solid rgba(154,165,160,.14);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);
+  transition:border-color .25s, transform .25s;
+}
+.mission::before{
+  content:"";position:absolute;left:calc(-2.2rem + 1px);top:1.9rem;width:14px;height:14px;
+  background:var(--void);border:2px solid var(--brass);transform:rotate(45deg);
+}
+.mission.current::before{background:var(--glow);border-color:var(--glow);box-shadow:0 0 14px var(--glow)}
+.mission:hover{border-color:rgba(70,255,147,.5);transform:translateX(4px)}
+.when{font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--brass);line-height:1.2}
+.when small{display:block;font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--glow);margin-top:.3rem}
+.mission h3{font-family:var(--display);font-weight:800;font-size:1.75rem;line-height:1.1;text-transform:uppercase}
+.org{color:var(--steel);margin:.2rem 0 .9rem}
+.mission ul{list-style:none;display:grid;gap:.55rem}
+.mission li{position:relative;padding-left:1.3rem;color:#c5cdc7}
+.mission li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--cloak);transform:rotate(45deg)}
+@media(max-width:760px){
+  .mission{grid-template-columns:1fr;gap:.6rem;padding:1.3rem}
+}
+
+/* ARSENAL */
+.arsenal{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.loadout{
+  background:var(--moss);padding:1.7rem;
+  border-top:3px solid var(--cloak);
+  transition:border-color .25s;
+}
+.loadout:hover{border-top-color:var(--glow)}
+.loadout h3{font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase;margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chips li{
+  list-style:none;padding:.32rem .85rem;font-size:.95rem;font-weight:500;
+  background:rgba(28,91,59,.28);color:var(--bone);border:1px solid rgba(70,255,147,.22);
+}
+@media(max-width:760px){.arsenal{grid-template-columns:1fr}}
+
+/* TRAINING */
+.training{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.degree{padding:1.8rem;background:linear-gradient(160deg,var(--plate),var(--moss));border-left:3px solid var(--brass)}
+.degree .yr{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--brass)}
+.degree h3{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1.05;text-transform:uppercase;margin:.3rem 0 .5rem}
+.degree p{color:var(--steel)}
+@media(max-width:760px){.training{grid-template-columns:1fr}}
+
+/* CONTACT */
+.contact-card{
+  background:radial-gradient(600px circle at 85% 0%, rgba(70,255,147,.16), transparent 60%),var(--plate);
+  border:1px solid rgba(194,162,79,.35);
+  padding:3rem;
+  clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));
+}
+.contact-card h2{margin-bottom:1rem}
+.contact-card p{max-width:34rem;color:#c5cdc7;margin-bottom:2rem}
+.channels{display:flex;flex-wrap:wrap;gap:1rem}
+.channels a{
+  display:block;padding:1rem 1.4rem;background:rgba(6,12,9,.6);
+  border:1px solid rgba(154,165,160,.25);text-decoration:none;min-width:240px;
+  transition:border-color .2s, background .2s;
+}
+.channels a:hover{border-color:var(--glow);background:rgba(28,91,59,.3)}
+.channels b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--brass);font-weight:800}
+.channels span{font-size:1.05rem}
+.where{margin-top:1.6rem;color:var(--steel)}
+@media(max-width:600px){.contact-card{padding:1.8rem}}
+
+footer{padding:3rem 0 4rem;text-align:center;color:var(--steel);font-size:.95rem;position:relative;z-index:1}
+footer strong{display:block;font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--bone);margin-bottom:.3rem;text-transform:uppercase}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .eye{animation:none;opacity:1}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i><span>RUBAN M</span></a>
+    <ul>
+      <li><a href="#assessment">About</a></li>
+      <li><a href="#missions">Experience</a></li>
+      <li><a href="#arsenal">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Ruban M</h1>
+      <div class="line">Doomsday never announces itself. The data does.</div>
+      <p class="lead">Strategic information analyst with three years in data management, MIS reporting, digital advertising and quality control. I turn raw numbers into reports that people can act on.</p>
+      <div class="cta">
+        <a class="btn primary" href="#missions">See my experience</a>
+        <a class="btn ghost" href="#contact">Contact Ruban</a>
+      </div>
+    </div>
+
+    <div class="mask-box" id="maskBox" aria-hidden="true">
+      <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#256f48"/><stop offset=".55" stop-color="#143f2a"/><stop offset="1" stop-color="#0a2418"/>
+          </linearGradient>
+          <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#c3cbc6"/><stop offset=".5" stop-color="#7d8984"/><stop offset="1" stop-color="#454f4b"/>
+          </linearGradient>
+          <radialGradient id="hollow" cx=".5" cy=".45" r=".6">
+            <stop offset="0" stop-color="#020604"/><stop offset="1" stop-color="#0a1a12"/>
+          </radialGradient>
+          <filter id="bloom" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- cloak / hood -->
+        <path d="M200 8C88 8 28 110 40 250C46 340 22 420 0 480H400C378 420 354 340 360 250C372 110 312 8 200 8Z" fill="url(#cloak)"/>
+        <path d="M200 8C150 40 110 120 112 250C114 350 70 430 28 480" fill="none" stroke="#0a2418" stroke-width="3" opacity=".6"/>
+        <path d="M200 8C250 40 290 120 288 250C286 350 330 430 372 480" fill="none" stroke="#0a2418" stroke-width="3" opacity=".6"/>
+        <!-- hood opening -->
+        <path d="M200 52C124 52 92 136 98 246C102 312 138 372 200 412C262 372 298 312 302 246C308 136 276 52 200 52Z" fill="url(#hollow)"/>
+
+        <!-- mask plate -->
+        <path d="M200 70C138 70 112 140 116 240C119 298 148 350 200 386C252 350 281 298 284 240C288 140 262 70 200 70Z" fill="url(#steel)"/>
+        <!-- brow ridge -->
+        <path d="M122 178L200 164L278 178L274 196L200 184L126 196Z" fill="#3b4642" opacity=".75"/>
+        <!-- cheek lines -->
+        <path d="M132 250L172 300L190 360" fill="none" stroke="#3b4642" stroke-width="2.5" opacity=".6"/>
+        <path d="M268 250L228 300L210 360" fill="none" stroke="#3b4642" stroke-width="2.5" opacity=".6"/>
+        <!-- eye sockets -->
+        <path d="M134 204L188 218L182 238L132 228Z" fill="#020604"/>
+        <path d="M266 204L212 218L218 238L268 228Z" fill="#020604"/>
+        <!-- glowing eyes (move with cursor) -->
+        <g id="eyes" class="eye" filter="url(#bloom)">
+          <ellipse cx="160" cy="221" rx="15" ry="6" fill="#46ff93" transform="rotate(14 160 221)"/>
+          <ellipse cx="240" cy="221" rx="15" ry="6" fill="#46ff93" transform="rotate(-14 240 221)"/>
+        </g>
+        <!-- nose -->
+        <path d="M200 232L188 296L200 304L212 296Z" fill="#4c5652"/>
+        <path d="M200 232L200 304" stroke="#aeb7b2" stroke-width="1.5" opacity=".5"/>
+        <!-- mouth grille -->
+        <rect x="168" y="328" width="64" height="26" fill="#1c2420"/>
+        <g stroke="#7d8984" stroke-width="2">
+          <path d="M176 328V354M188 328V354M200 328V354M212 328V354M224 328V354"/>
+        </g>
+        <!-- rivets -->
+        <g fill="#c2a24f">
+          <circle cx="126" cy="146" r="4.5"/><circle cx="274" cy="146" r="4.5"/>
+          <circle cx="120" cy="250" r="4.5"/><circle cx="280" cy="250" r="4.5"/>
+          <circle cx="146" cy="330" r="4.5"/><circle cx="254" cy="330" r="4.5"/>
+          <circle cx="200" cy="96" r="4.5"/>
+        </g>
+        <!-- clasp -->
+        <path d="M168 424L200 408L232 424L200 444Z" fill="#c2a24f"/>
+        <path d="M188 424L200 418L212 424L200 434Z" fill="#7d6322"/>
+      </svg>
+      <div class="hint">Move your cursor. It is watching. Click the mask to provoke it.</div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="assessment">
+  <div class="wrap">
+    <h2>Threat assessment</h2>
+    <div class="about">
+      <div>
+        <p>I am an M.Com graduate who works where data meets decisions. Over three years I have managed programme data, built performance and MIS reports, run digital ad campaigns and kept stock records accurate.</p>
+        <p>Today I work in the Strategic Information section of the Tamil Nadu State AIDS Control Society, where I collect, validate and report programme data from facilities across the state.</p>
+        <p>My approach is simple: verify every number, keep records clean, and make reports clear enough that the people reading them can decide quickly.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>3 years</b><span>in data, reporting, advertising and quality control</span></div>
+        <div class="fact"><b>4 roles</b><span>across public health, advertising, analytics and moderation</span></div>
+        <div class="fact"><b>M.Com, 2023</b><span>Islamiah College, Thiruvalluvar University</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="missions">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="timeline">
+
+      <article class="mission current">
+        <div class="when">Sep 2025 – Present<small>Current role</small></div>
+        <div>
+          <h3>Assistant, Strategic Information</h3>
+          <p class="org">Tamil Nadu State AIDS Control Society (TANSACS)</p>
+          <ul>
+            <li>Collect, compile and validate HIV/AIDS programme data reported from facilities across the state.</li>
+            <li>Prepare periodic MIS reports and data summaries for programme review, monitoring and planning.</li>
+            <li>Carry out data quality checks and maintain programme records for accurate reporting.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="mission">
+        <div class="when">2025 – Jul 2026</div>
+        <div>
+          <h3>Digital Ads and Inventory Manager</h3>
+          <p class="org">Grassroots</p>
+          <ul>
+            <li>Planned and optimized digital ad campaigns for lead generation, tracking reach, clicks and cost per lead.</li>
+            <li>Managed inventory, including stock monitoring, replenishment planning and stock records.</li>
+            <li>Prepared regular reports on campaign performance and stock status for management decisions.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="mission">
+        <div class="when">2025</div>
+        <div>
+          <h3>Social Media Analyst</h3>
+          <p class="org">Divsight Intelligence Pvt Ltd</p>
+          <ul>
+            <li>Analyzed and extracted data from multiple social media platforms to identify market trends and key metrics.</li>
+            <li>Organized raw data into clear, structured formats for analytical reports that supported business decisions.</li>
+            <li>Maintained detailed records of data points, improving the accuracy and reliability of project insights.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="mission">
+        <div class="when">2023 – 2024<small>Remote</small></div>
+        <div>
+          <h3>QC and Moderator</h3>
+          <p class="org">Awign Enterprises Pvt Ltd | Project: Moj and ShareChat</p>
+          <ul>
+            <li>Performed quality control checks on high volumes of user-generated content, ensuring accuracy and compliance with platform guidelines.</li>
+            <li>Processed, verified and classified large datasets, identifying and correcting errors to maintain data integrity.</li>
+            <li>Collaborated with a remote team to streamline workflows and improve operational efficiency.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="block" id="arsenal">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="arsenal">
+      <div class="loadout">
+        <h3>Reporting and analysis</h3>
+        <ul class="chips">
+          <li>Programme data management</li><li>Performance and MIS reporting</li><li>Data analysis</li><li>Data verification</li><li>Quality control</li>
+        </ul>
+      </div>
+      <div class="loadout">
+        <h3>Sales and marketing</h3>
+        <ul class="chips">
+          <li>Lead generation</li><li>Digital advertising</li><li>Campaign planning</li><li>Customer acquisition</li><li>Market and trend analysis</li>
+        </ul>
+      </div>
+      <div class="loadout">
+        <h3>Management</h3>
+        <ul class="chips">
+          <li>Team coordination</li><li>Planning and prioritization</li><li>Problem-solving</li><li>Communication</li><li>Attention to detail</li>
+        </ul>
+      </div>
+      <div class="loadout">
+        <h3>Tools</h3>
+        <ul class="chips">
+          <li>Microsoft Excel</li><li>Microsoft Word</li><li>Google Workspace</li><li>Meta ad platforms</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="training">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="training">
+      <div class="degree">
+        <div class="yr">2021 – 2023</div>
+        <h3>Master of Commerce</h3>
+        <p>Islamiah College, Thiruvalluvar University</p>
+      </div>
+      <div class="degree">
+        <div class="yr">2018 – 2021</div>
+        <h3>Bachelor of Commerce</h3>
+        <p>Islamiah College, Thiruvalluvar University</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2>Assemble the data. Call Ruban.</h2>
+      <p>Looking for someone to keep your records clean and your reports sharp? Send a message or call.</p>
+      <div class="channels">
+        <a href="mailto:rubanm191@gmail.com"><b>Email</b><span>rubanm191@gmail.com</span></a>
+        <a href="tel:+918098370992"><b>Phone</b><span>8098370992</span></a>
+      </div>
+      <p class="where">Based in Tirupattur, Tamil Nadu</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Doom may take the world</strong>
+    Ruban will still have the report ready on time.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var box = document.getElementById('maskBox');
+  var eyes = document.getElementById('eyes');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // cloak glow follows the pointer
+  window.addEventListener('pointermove', function(e){
+    root.style.setProperty('--mx', e.clientX + 'px');
+    root.style.setProperty('--my', e.clientY + 'px');
+
+    if(reduce) return;
+    var r = box.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height * 0.46;
+    var dx = (e.clientX - cx) / window.innerWidth;
+    var dy = (e.clientY - cy) / window.innerHeight;
+    var x = Math.max(-1, Math.min(1, dx * 2)) * 9;
+    var y = Math.max(-1, Math.min(1, dy * 2)) * 4;
+    eyes.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+  }, {passive:true});
+
+  // click to flare the eyes
+  box.addEventListener('click', function(){
+    box.classList.add('flare');
+    setTimeout(function(){ box.classList.remove('flare'); }, 700);
+  });
+})();
+</script>
+</body>
+</html>
